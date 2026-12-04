@@ -1,0 +1,9 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - src
+        # uses HasSeo, so the trait gets analysed
+        - tests/Fixtures/Page.php

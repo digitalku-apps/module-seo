@@ -1,0 +1,12 @@
+{
+    "name": "seo",
+    "title": { "id": "SEO", "en": "SEO", "ar": "تحسين محركات البحث" },
+    "description": {
+        "id": "Meta, Open Graph, canonical, data terstruktur, sitemap per bahasa dengan hreflang dan robots.txt",
+        "en": "Meta, Open Graph, canonical, structured data, sitemap per language with hreflang and robots.txt",
+        "ar": "الوسوم الوصفية وOpen Graph والرابط الأساسي والبيانات المنظمة وخريطة موقع لكل لغة مع hreflang وrobots.txt"
+    },
+    "version": "0.1.0",
+    "requires": { "core": "^0.1" },
+    "provider": "Digitalku\\Modules\\Seo\\SeoServiceProvider"
+}
