@@ -48,4 +48,4 @@ class Page extends Model { use HasSeo; public function seoDefaults(): array { re
 Izin: `seo.settings.manage` (Admin).
 
 ## Lisensi
-AGPL-3.0-only + syarat atribusi Pasal 7(b). Lihat `LICENSE`.
+AGPL-3.0-only. Lihat `LICENSE`.
