@@ -6,6 +6,7 @@ namespace Digitalku\Modules\Seo\Http\Controllers;
 
 use Digitalku\Core\Localization\Locales;
 use Digitalku\Modules\Seo\Sitemap\SitemapBuilder;
+use Digitalku\Modules\Seo\Sitemap\SitemapRegistry;
 use Illuminate\Http\Response;
 
 class SeoController
@@ -29,6 +30,9 @@ class SeoController
         if ($indexable && (bool) setting('seo.indexing.sitemap', true)) {
             $lines[] = '';
             $lines[] = 'Sitemap: '.route('dk.seo.sitemap');
+            foreach (app(SitemapRegistry::class)->extraUrls() as $url) {
+                $lines[] = 'Sitemap: '.$url;
+            }
         }
 
         return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);

@@ -73,6 +73,10 @@ it('serves robots.txt with the admin path, extra rules and the sitemap', functio
     expect($robots)->toContain("Disallow: /admin/\n")->toContain("Disallow: /cari\n")
         ->toContain('Sitemap: http://localhost/sitemap.xml')
         ->not->toContain('evil.test')->not->toContain('halo');
+
+    // Extra sitemaps the app serves itself (e.g. a Google News sitemap) are listed too.
+    app(SitemapRegistry::class)->extra('news', fn () => 'http://localhost/sitemap-news.xml')->extra('kosong', fn () => null);
+    expect($this->get('/robots.txt')->getContent())->toContain("Sitemap: http://localhost/sitemap.xml\nSitemap: http://localhost/sitemap-news.xml\n");
 });
 
 it('builds a sitemap per language with hreflang alternates', function () {

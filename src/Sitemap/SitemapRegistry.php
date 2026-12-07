@@ -15,6 +15,9 @@ class SitemapRegistry
     /** @var array<string, Closure(): iterable<SitemapEntry>> */
     private array $sources = [];
 
+    /** @var array<string, Closure(): ?string> extra sitemap files (e.g. a Google News sitemap) */
+    private array $extra = [];
+
     /** @param  Closure(): iterable<SitemapEntry>  $source */
     public function add(string $key, Closure $source): self
     {
@@ -28,6 +31,24 @@ class SitemapRegistry
         unset($this->sources[$key]);
 
         return $this;
+    }
+
+    /**
+     * Another sitemap file the app serves itself; it is listed in robots.txt.
+     *
+     * @param  Closure(): ?string  $url
+     */
+    public function extra(string $key, Closure $url): self
+    {
+        $this->extra[$key] = $url;
+
+        return $this;
+    }
+
+    /** @return list<string> */
+    public function extraUrls(): array
+    {
+        return array_values(array_filter(array_map(fn (Closure $url) => $url(), $this->extra)));
     }
 
     /** @return iterable<SitemapEntry> */
