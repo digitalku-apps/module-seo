@@ -1,22 +1,22 @@
 # Module SEO
 
-SEO untuk halaman depan app Digitalku: meta, Open Graph, Twitter card, canonical, data terstruktur (JSON-LD),
-sitemap per bahasa dengan `hreflang`, `robots.txt`, dan field SEO per data.
+SEO for the public front of Digitalku apps: meta, Open Graph, Twitter card, canonical, structured data (JSON-LD),
+per-language sitemaps with `hreflang`, `robots.txt`, and per-record SEO fields.
 
-## Fitur
+## Features
 
-- **Pengaturan → SEO**: format judul (`{title} · {site}`), slogan beranda, deskripsi dan gambar bagikan bawaan
-  (per bahasa), akun X/Twitter, kode verifikasi Google/Bing/Yandex, jenis organisasi + profil resmi (schema.org).
-- **Pengindeksan**: satu sakelar untuk situs uji coba (semua halaman `noindex`, `robots.txt` menolak semua).
-- **`/robots.txt`** dinamis: menutup `/admin/`, baris tambahan dari pengaturan (hanya aturan yang valid), alamat sitemap.
-  Hapus `public/robots.txt` di app; file statis menimpa route ini (dicek di Kesehatan sistem).
-- **`/sitemap.xml`** → `sitemap-{bahasa}-{halaman}.xml`, berisi `xhtml:link` hreflang + `x-default`, di-cache
-  (`dk-seo.sitemap_cache_minutes`), dipecah per `sitemap_per_file` URL. `php artisan dk:seo:sitemap [--clear]`.
-- Beranda otomatis mendapat JSON-LD `Organization` + `WebSite` (nama, alamat, telepon, email dari Pengaturan → Umum).
+- **Settings → SEO**: the title format (`{title} · {site}`), the home tagline, the default share description and image
+  (per language), the X/Twitter account, Google/Bing/Yandex verification codes, the organization type + official profiles (schema.org).
+- **Indexing**: one switch for test sites (every page `noindex`, `robots.txt` disallows everything).
+- A dynamic **`/robots.txt`**: blocks `/admin/`, extra lines from the settings (valid rules only), the sitemap address.
+  Delete `public/robots.txt` in the app; a static file overrides this route (checked in System Health).
+- **`/sitemap.xml`** → `sitemap-{language}-{page}.xml`, containing `xhtml:link` hreflang + `x-default`, cached
+  (`dk-seo.sitemap_cache_minutes`), split per `sitemap_per_file` URLs. `php artisan dk:seo:sitemap [--clear]`.
+- The home page automatically gets JSON-LD `Organization` + `WebSite` (name, address, phone, email from Settings → General).
 
-## Untuk modul/app
+## For modules/apps
 
-Meta halaman (core, berlaku dengan atau tanpa modul ini):
+Page meta (core; applies with or without this module):
 
 ```php
 page_meta()->title($post->title)->description($post->excerpt)->image($post->cover_url)
@@ -24,28 +24,28 @@ page_meta()->title($post->title)->description($post->excerpt)->image($post->cove
     ->with('schema', [['@type' => 'NewsArticle', 'headline' => $post->title]]);
 ```
 
-Halaman di sitemap:
+Pages in the sitemap:
 
 ```php
 if (class_exists(SitemapRegistry::class)) {
     app(SitemapRegistry::class)->add('news', fn () => News::published()->lazy()->map(
-        fn (News $n) => SitemapEntry::url(fn (string $locale) => $n->urlFor($locale)) // null = tidak ada di bahasa itu
+        fn (News $n) => SitemapEntry::url(fn (string $locale) => $n->urlFor($locale)) // null = not available in that language
             ->lastModified($n->updated_at)->changeFrequency('weekly')
     ));
 }
-// atau rute bernama dari Route::dkLocalized(): SitemapEntry::route('pmb')
+// or a named route from Route::dkLocalized(): SitemapEntry::route('pmb')
 ```
 
-Field SEO per data (judul/deskripsi per bahasa, gambar bagikan, canonical, noindex):
+Per-record SEO fields (title/description per language, share image, canonical, noindex):
 
 ```php
 class Page extends Model { use HasSeo; public function seoDefaults(): array { return ['title' => $this->title]; } }
 
 // form:  [..., SeoFields::section($this->record)]   load: + SeoFields::values($record)   save: SeoFields::save($record, $data)
-// tampil: $page->applySeo();
+// display: $page->applySeo();
 ```
 
-Izin: `seo.settings.manage` (Admin).
+Permission: `seo.settings.manage` (Admin).
 
-## Lisensi
-AGPL-3.0-only. Lihat `LICENSE`.
+## License
+AGPL-3.0-only. See `LICENSE`.
